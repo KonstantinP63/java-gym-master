@@ -5,8 +5,8 @@ import java.util.*;
 public class Timetable {
 
     //Расписание тренировок
-    private final Map <DayOfWeek, SortedMap<TimeOfDay, List<TrainingSession>>> timetable =
-              new EnumMap<>(DayOfWeek.class);
+    private final Map<DayOfWeek, SortedMap<TimeOfDay, List<TrainingSession>>> timetable =
+            new EnumMap<>(DayOfWeek.class);
 
     //Добавление новой тренировки в расписание.
     public void addNewTrainingSession(TrainingSession newSession) {
@@ -17,7 +17,7 @@ public class Timetable {
 
         //Получаем список тренировок в определённый день или создаём его.
         SortedMap<TimeOfDay, List<TrainingSession>> daySchedule =
-        timetable.computeIfAbsent(dayOfWeek, d -> new TreeMap<>());
+                timetable.computeIfAbsent(dayOfWeek, d -> new TreeMap<>());
 
         //Получаем ключ меньший чем у входящей тренировки.
         TimeOfDay smallerKey = ((TreeMap<TimeOfDay, List<TrainingSession>>) daySchedule).floorKey(newTimeOfDay);
@@ -45,8 +45,8 @@ public class Timetable {
         }
 
         //При соблюдении условий добавляем тренировку.
-                //Получаем список тренировок в определённое время или создаём его
-                daySchedule.computeIfAbsent(newTimeOfDay, t -> new ArrayList<>()).add(newSession);
+        //Получаем список тренировок в определённое время или создаём его
+        daySchedule.computeIfAbsent(newTimeOfDay, t -> new ArrayList<>()).add(newSession);
     }
 
     //Получение всех тренировок за конкретный день недели, упорядоченных по времени начала.
